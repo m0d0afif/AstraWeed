@@ -15,7 +15,6 @@
   <img alt="model" src="https://img.shields.io/badge/model-GPT%20ASTRA%206.3-58a6ff?style=flat-square">
   <img alt="hardware" src="https://img.shields.io/badge/hardware-Raspberry%20Pi%205-58a6ff?style=flat-square">
   <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-8b949e?style=flat-square"></a>
-  <a href="README.ru.md"><img alt="ru" src="https://img.shields.io/badge/README-на%20русском-d29922?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -36,8 +35,7 @@
 7. [Quick start](#7-quick-start)
 8. [API, dashboard and stream overlay](#8-api-dashboard-and-stream-overlay)
 9. [Repository layout](#9-repository-layout)
-10. [Roadmap](#10-roadmap)
-11. [Legal and electrical notice](#11-legal-and-electrical-notice)
+10. [Legal and electrical notice](#10-legal-and-electrical-notice)
 
 ---
 
@@ -336,19 +334,7 @@ deploy/                 systemd unit
 
 ---
 
-## 10. Roadmap
-
-- [x] Simulator, safety layer, reflexes
-- [x] GPT ASTRA 6.3 tool loop with safety feedback, autopilot fallback
-- [x] Dashboard, OBS overlay, operator API
-- [ ] Per-site pH/EC probes in each bucket
-- [ ] Prometheus exporter / Grafana dashboard
-- [ ] Several tents under one controller (Tent 2 + Tent 3)
-- [ ] Journal export as a dataset: state → action → outcome
-
----
-
-## 11. Legal and electrical notice
+## 10. Legal and electrical notice
 
 The software itself does not care what it grows: change the profile and it will run lettuce, basil or tomatoes. Growing cannabis is legal in some jurisdictions and illegal in others. You are responsible for complying with the laws where you live.
 

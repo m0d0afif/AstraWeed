@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AstraWeed · mission control</title>
 <style>
-  :root{--bg:#07100d;--panel:#0d1a15;--line:#1b2d25;--ink:#d8f5e6;--dim:#6f8f80;--lime:#b6ff3b;--teal:#2ee6c5;--warn:#ffb23b;--bad:#ff5470}
+  :root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--ink:#e6edf3;--dim:#8b949e;--lime:#3fb950;--teal:#58a6ff;--warn:#d29922;--bad:#f85149}
   *{box-sizing:border-box}
-  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#10291f 0,var(--bg) 60%);color:var(--ink);
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#161b22 0,var(--bg) 60%);color:var(--ink);
        font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:100vh}
   header{display:flex;align-items:center;gap:16px;padding:18px 28px;border-bottom:1px solid var(--line)}
   header h1{font-size:15px;letter-spacing:.32em;margin:0}
@@ -20,7 +20,7 @@
   .metric{grid-column:span 2}.metric .v{font-size:30px;font-weight:600}.metric .u{color:var(--dim);font-size:13px;margin-left:4px}
   .metric .band{height:4px;border-radius:4px;background:var(--line);margin-top:10px;position:relative}
   .metric .band i{position:absolute;top:-3px;width:2px;height:10px;background:var(--lime);border-radius:2px;transition:left .6s}
-  .metric .band b{position:absolute;inset:0;background:linear-gradient(90deg,transparent,#2ee6c533,transparent);border-radius:4px}
+  .metric .band b{position:absolute;inset:0;background:linear-gradient(90deg,transparent,#58a6ff33,transparent);border-radius:4px}
   .ok .v{color:var(--lime)} .warn .v{color:var(--warn)} .bad .v{color:var(--bad)}
   .chart{grid-column:span 8;height:280px}.chart canvas{width:100%;height:230px}
   .astra{grid-column:span 4;height:280px}
@@ -36,7 +36,7 @@
 </head>
 <body>
 <header>
-  <svg width="26" height="26" viewBox="0 0 64 64" fill="none" stroke="#b6ff3b" stroke-width="2.2"><path d="M32 58V30M32 30 14 12M32 30 50 12M32 30 6 30M32 30 58 30M32 30 22 6M32 30 42 6"/><circle cx="32" cy="30" r="4" fill="#2ee6c5" stroke="none"/></svg>
+  <svg width="26" height="26" viewBox="0 0 64 64" fill="none" stroke="#3fb950" stroke-width="2.2"><path d="M32 58V30M32 30 14 12M32 30 50 12M32 30 6 30M32 30 58 30M32 30 22 6M32 30 42 6"/><circle cx="32" cy="30" r="4" fill="#58a6ff" stroke="none"/></svg>
   <h1>ASTRAWEED</h1>
   <span class="pill live" id="conn">connecting</span>
   <span class="pill" id="tent">—</span>
@@ -76,9 +76,9 @@ function paint(t){
 function chart(){
   const c=$('#cv'),x=c.getContext('2d'),W=c.width=c.clientWidth*devicePixelRatio,H=c.height=c.clientHeight*devicePixelRatio;
   x.clearRect(0,0,W,H); if(hist.length<2)return;
-  const series=[['air_temp_c','#b6ff3b',1],['humidity_pct','#2ee6c5',1],['vpd_kpa','#ffb23b',20]];
+  const series=[['air_temp_c','#3fb950',1],['humidity_pct','#58a6ff',1],['vpd_kpa','#d29922',20]];
   const all=hist.flatMap(h=>series.map(([k,,m])=>h[k]*m)),mn=Math.min(...all)-2,mx=Math.max(...all)+2;
-  x.strokeStyle='#1b2d25';x.lineWidth=1;for(let i=1;i<5;i++){x.beginPath();x.moveTo(0,H*i/5);x.lineTo(W,H*i/5);x.stroke()}
+  x.strokeStyle='#30363d';x.lineWidth=1;for(let i=1;i<5;i++){x.beginPath();x.moveTo(0,H*i/5);x.lineTo(W,H*i/5);x.stroke()}
   for(const [k,col,m] of series){x.beginPath();x.strokeStyle=col;x.lineWidth=2*devicePixelRatio;
     hist.forEach((h,i)=>{const X=i/(hist.length-1)*W,Y=H-(h[k]*m-mn)/(mx-mn)*H;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()}
 }

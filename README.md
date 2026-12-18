@@ -12,7 +12,7 @@
 <p align="center">
   <img alt="python" src="https://img.shields.io/badge/python-3.10%2B-3fb950?style=flat-square">
   <a href=".github/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/badge/tests-19%20passing-3fb950?style=flat-square"></a>
-  <img alt="model" src="https://img.shields.io/badge/model-GPT%20ASTRA%206.3-58a6ff?style=flat-square">
+  <img alt="model" src="https://img.shields.io/badge/model-OpenAI%20GPT--6.3%20Astra-58a6ff?style=flat-square">
   <img alt="hardware" src="https://img.shields.io/badge/hardware-Raspberry%20Pi%205-58a6ff?style=flat-square">
   <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-8b949e?style=flat-square"></a>
 </p>

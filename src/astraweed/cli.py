@@ -14,7 +14,7 @@ from .storage import Journal
 
 BANNER = r"""
    ╔═╗╔═╗╔╦╗╦═╗╔═╗  ╦ ╦╔═╗╔═╗╔╦╗
-   ╠═╣╚═╗ ║ ╠╦╝╠═╣  ║║║║╣ ║╣  ║║   GPT ASTRA 6.3 · autonomous grow intelligence
+   ╠═╣╚═╗ ║ ╠╦╝╠═╣  ║║║║╣ ║╣  ║║   driven by OpenAI GPT-6.3 Astra
    ╩ ╩╚═╝ ╩ ╩╚═╩ ╩  ╚╩╝╚═╝╚═╝═╩╝
 """
 
@@ -71,6 +71,20 @@ def cmd_check(args) -> None:
     print("\nASTRA key:", "set" if cfg.astra.api_key else f"missing (${cfg.astra.api_key_env}) → autopilot")
 
 
+def cmd_cost(args) -> None:
+    from .brain.cost import CYCLE, REVIEW, estimate
+
+    cfg = load_config(args.config)
+    e = estimate(cfg.astra)
+    print(f"model            {cfg.astra.model}")
+    print(f"routine cycle    every {cfg.astra.think_every_s} s · ~{sum(CYCLE.values()) - CYCLE['output']} in"
+          f" / {CYCLE['output']} out tokens · ${e['per_cycle_usd']}")
+    print(f"daily review     {'on' if cfg.astra.daily_review else 'off'} · ~{REVIEW['input']} in / "
+          f"{REVIEW['output']} out · ${e['review_per_day_usd']}")
+    print(f"per day          ${e['per_day_usd']}  ({e['cycles_per_day']} cycles)")
+    print(f"per month        ${e['per_month_usd']}")
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="astra", description="AstraWeed controller")
     p.add_argument("-c", "--config", default=None)
@@ -92,6 +106,9 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8420)
     s.set_defaults(fn=cmd_status)
+
+    k = sub.add_parser("cost", help="estimate GPT-6.3 Astra spend for the current config")
+    k.set_defaults(fn=cmd_cost)
 
     c = sub.add_parser("check", help="validate and print resolved config")
     c.set_defaults(fn=cmd_check)

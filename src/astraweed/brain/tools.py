@@ -1,4 +1,4 @@
-"""The tool surface GPT ASTRA 6.3 can call. This list *is* the agent's entire reach into the world."""
+"""The tool surface GPT-6.3 Astra can call. This list *is* the agent's entire reach into the world."""
 from __future__ import annotations
 
 from typing import Any
@@ -12,6 +12,7 @@ def _tool(name: str, description: str, props: dict[str, Any], required: list[str
         "function": {
             "name": name,
             "description": description,
+            "strict": True,  # structured outputs: arguments always match the schema
             "parameters": {"type": "object", "properties": props, "required": required,
                            "additionalProperties": False},
         },

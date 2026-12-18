@@ -1,4 +1,4 @@
-# Prompting GPT ASTRA 6.3
+# Prompting GPT-6.3 Astra
 
 The system prompt lives in [`src/astraweed/brain/prompt.py`](../src/astraweed/brain/prompt.py). Each cycle the user message contains:
 
@@ -22,12 +22,20 @@ plus a JPEG of the canopy when `astra.vision: true`.
 * **Keep temperature low** (`0.2`). Creativity is not wanted near acid pumps.
 * **One `log_note` per cycle.** It doubles as the stream overlay text, so the tone is set in the prompt.
 
-## Using a different endpoint
+## Model settings
 
-Any server that speaks OpenAI-style `/chat/completions` with `tools` works:
+AstraWeed targets OpenAI **GPT-6.3 Astra** (`gpt-6.3-astra`):
+
+| setting | value | why |
+|---|---|---|
+| `reasoning_effort` | `low` routine, `high` on alarm/refusal | routine checks are cheap; escalation buys depth exactly when it matters |
+| tool schemas | `strict: true` | arguments always validate, no malformed relay commands |
+| image `detail` | `low` | one canopy photo per cycle is enough at low detail |
+| audio | 5 s, 16 kHz mono WAV | pump hum and water flow are clearly audible at this rate |
+| daily review | Responses API, `video_read` (server), effort `high` | the whole day in one pass |
 
 ```bash
-export ASTRA_BASE_URL=https://your-gateway/v1
-export ASTRA_MODEL=gpt-astra-6.3
-export ASTRA_API_KEY=...
+export OPENAI_API_KEY=sk-...
+export ASTRA_MODEL=gpt-6.3-astra            # default
+export OPENAI_BASE_URL=https://api.openai.com/v1   # or a gateway that speaks the OpenAI API
 ```

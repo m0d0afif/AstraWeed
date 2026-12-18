@@ -88,3 +88,23 @@ class Decision:
     verdicts: list[Verdict] = field(default_factory=list)
     model: str = ""
     latency_s: float = 0.0
+    effort: str = ""
+    usage: "Usage | None" = None
+
+
+@dataclass
+class Usage:
+    """Token accounting for one decision, as reported by the API."""
+
+    input_tokens: int = 0
+    cached_tokens: int = 0
+    output_tokens: int = 0
+    reasoning_tokens: int = 0
+    cost_usd: float = 0.0
+
+    def add(self, other: "Usage") -> None:
+        self.input_tokens += other.input_tokens
+        self.cached_tokens += other.cached_tokens
+        self.output_tokens += other.output_tokens
+        self.reasoning_tokens += other.reasoning_tokens
+        self.cost_usd = round(self.cost_usd + other.cost_usd, 6)

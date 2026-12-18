@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "astraweed"
 version = "0.6.3"
-description = "Autonomous grow-room controller driven by the GPT ASTRA 6.3 model: sensors, actuators, safety envelope and an LLM agent in one loop."
+description = "Autonomous grow-room controller driven by the GPT-6.3 Astra model: sensors, actuators, safety envelope and an LLM agent in one loop."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"

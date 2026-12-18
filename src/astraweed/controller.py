@@ -31,6 +31,12 @@ class Controller:
         self.notes: list[str] = []
         self.paused = False
         self._last_think = 0.0
+        self._last_review = 0.0
+        self.reviewer = None
+        if cfg.astra.api_key and cfg.astra.daily_review:
+            from .brain.daily_review import DailyReviewer
+
+            self.reviewer = DailyReviewer(cfg)
         self._subs: set[asyncio.Queue] = set()
         self._stop = asyncio.Event()
 
@@ -119,15 +125,51 @@ class Controller:
             snap = Path(self.cfg.tent.snapshot_dir)
             snap.mkdir(parents=True, exist_ok=True)
             (snap / f"{int(time.time())}.jpg").write_bytes(photo)
+        audio = await asyncio.to_thread(self.hw.record_audio) if self.cfg.astra.audio else None
+        # escalate reasoning effort when something is wrong or the last cycle hit the safety layer
+        last = self.last_decision
+        escalate = bool(self.alarms) or bool(last and any(not v.allowed for v in last.verdicts))
         try:
-            d = await self.brain.think(self.latest, history, self.notes, self.apply, photo)
+            d = await self.brain.think(self.latest, history, self.notes, self.apply,
+                                       photo=photo, audio=audio, escalate=escalate)
         except Exception as e:
             log.warning("brain %s failed (%s) - falling back to autopilot", self.brain.name, e)
             d = await self.fallback.think(self.latest, history, self.notes, self.apply)
         self.last_decision = d
         self.journal.decision(d)
-        self._emit("decision", {"model": d.model, "summary": d.summary, "latency_s": round(d.latency_s, 2)})
+        self._emit("decision", {"model": d.model, "summary": d.summary, "latency_s": round(d.latency_s, 2),
+                                "effort": d.effort, "cost_usd": d.usage.cost_usd if d.usage else 0})
         return d
+
+    async def daily_review(self, force: bool = False):
+        """Once a day: 24 h time-lapse -> GPT-6.3 Astra video_read -> findings into the journal."""
+        a = self.cfg.astra
+        now = datetime.now()
+        due = now.hour == a.daily_review_hour and time.time() - self._last_review > 20 * 3600
+        if not (force or (a.daily_review and due)) or not a.api_key or self.reviewer is None:
+            return None
+        self._last_review = time.time()
+        from .brain.daily_review import build_timelapse
+
+        clip = await asyncio.to_thread(build_timelapse, self.cfg.tent.snapshot_dir,
+                                       str(Path(self.cfg.tent.snapshot_dir) / f"timelapse-{now:%Y%m%d}.mp4"),
+                                       time.time() - 86_400)
+        if not clip:
+            log.info("daily review skipped: not enough snapshots")
+            return None
+        journal = "\n".join(f"- {x['summary']}" for x in reversed(self.journal.recent_decisions(200)))
+        try:
+            rv = await self.reviewer.review(clip, journal)
+        except Exception as e:
+            log.warning("daily review failed: %s", e)
+            return None
+        d = Decision(rv.ts, rv.text, [], [], f"{a.model} · daily review", effort=a.daily_review_effort,
+                     usage=rv.usage)
+        self.journal.decision(d)
+        self.notes.append("DAILY REVIEW: " + rv.text[:1200])
+        self._emit("decision", {"model": d.model, "summary": rv.text[:500], "latency_s": 0,
+                                "effort": d.effort, "cost_usd": rv.usage.cost_usd})
+        return rv
 
     async def run(self) -> None:
         log.info("AstraWeed online · tent=%s · brain=%s · backend=%s",
@@ -136,6 +178,7 @@ class Controller:
             try:
                 await self.tick()
                 await self.think()
+                await self.daily_review()
             except Exception:  # never let one bad tick kill the grow
                 log.exception("tick failed")
             try:

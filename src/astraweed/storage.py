@@ -14,7 +14,8 @@ CREATE TABLE IF NOT EXISTS actions (
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, source TEXT, tool TEXT,
   requested TEXT, applied TEXT, allowed INTEGER, notes TEXT, reason TEXT);
 CREATE TABLE IF NOT EXISTS decisions (
-  id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, model TEXT, latency_s REAL, summary TEXT);
+  id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, model TEXT, latency_s REAL, summary TEXT,
+  effort TEXT, input_tokens INTEGER, cached_tokens INTEGER, output_tokens INTEGER, cost_usd REAL);
 """
 
 
@@ -43,9 +44,22 @@ class Journal:
 
     def decision(self, d: Decision) -> None:
         with self.lock:
-            self.db.execute("INSERT INTO decisions (ts, model, latency_s, summary) VALUES (?,?,?,?)",
-                            (d.ts, d.model, d.latency_s, d.summary))
+            u = d.usage
+            self.db.execute(
+                "INSERT INTO decisions (ts, model, latency_s, summary, effort, input_tokens, cached_tokens, "
+                "output_tokens, cost_usd) VALUES (?,?,?,?,?,?,?,?,?)",
+                (d.ts, d.model, d.latency_s, d.summary, d.effort, u.input_tokens if u else 0,
+                 u.cached_tokens if u else 0, u.output_tokens if u else 0, u.cost_usd if u else 0.0))
             self.db.commit()
+
+    def usage_since(self, since_ts: float) -> dict:
+        with self.lock:
+            r = self.db.execute(
+                "SELECT COUNT(*), COALESCE(SUM(input_tokens),0), COALESCE(SUM(cached_tokens),0), "
+                "COALESCE(SUM(output_tokens),0), COALESCE(SUM(cost_usd),0) FROM decisions WHERE ts >= ?",
+                (since_ts,)).fetchone()
+        return {"decisions": r[0], "input_tokens": r[1], "cached_tokens": r[2], "output_tokens": r[3],
+                "cost_usd": round(r[4], 4)}
 
     def recent_telemetry(self, n: int = 720) -> list[dict]:
         with self.lock:
@@ -55,8 +69,10 @@ class Journal:
     def recent_decisions(self, n: int = 20) -> list[dict]:
         with self.lock:
             rows = self.db.execute(
-                "SELECT ts, model, latency_s, summary FROM decisions ORDER BY id DESC LIMIT ?", (n,)).fetchall()
-        return [dict(ts=r[0], model=r[1], latency_s=r[2], summary=r[3]) for r in rows]
+                "SELECT ts, model, latency_s, summary, effort, cost_usd FROM decisions ORDER BY id DESC LIMIT ?",
+                (n,)).fetchall()
+        return [{"ts": r[0], "model": r[1], "latency_s": r[2], "summary": r[3], "effort": r[4], "cost_usd": r[5]}
+                for r in rows]
 
     def recent_actions(self, n: int = 50) -> list[dict]:
         with self.lock:

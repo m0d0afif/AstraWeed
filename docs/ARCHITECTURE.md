@@ -5,14 +5,15 @@ flowchart LR
   subgraph Edge["ASTRA edge node · Raspberry Pi"]
     HAL[hal/ · sim or pi] -->|Telemetry| CTL[controller.py]
     CTL -->|reflexes + photoperiod| GATE[safety.py · SafetyEnvelope]
-    CTL -->|every 300 s| BRAIN[brain/agent.py]
+    CTL -->|every 600 s| BRAIN[brain/agent.py]
     BRAIN -->|tool calls| GATE
     GATE -->|verdict| BRAIN
     GATE -->|allowed| HAL
     CTL --> J[(storage.py · SQLite)]
     CTL --> API[api.py · FastAPI + WS]
   end
-  BRAIN <-->|/chat/completions + tools + image| LLM[[GPT ASTRA 6.3]]
+  BRAIN <-->|chat/completions: tools + image + audio| LLM[[OpenAI GPT-6.3 Astra]]
+  CTL -->|daily: timelapse via Files + Responses video_read| LLM
   API --> DASH[dashboard]
   API --> OBS[OBS overlay]
   OP((operator)) -->|bearer token| API

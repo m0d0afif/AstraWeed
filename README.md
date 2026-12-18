@@ -5,13 +5,13 @@
 <h1 align="center">AstraWeed</h1>
 
 <p align="center">
-  Autonomous controller for a hydroponic RDWC grow tent, driven by the <b>GPT ASTRA 6.3</b> model.<br>
+  Autonomous controller for a hydroponic RDWC grow tent, driven by OpenAI <b>GPT-6.3 Astra</b>.<br>
   Sensors in, relay and pump commands out, every decision checked by a deterministic safety layer.
 </p>
 
 <p align="center">
   <img alt="python" src="https://img.shields.io/badge/python-3.10%2B-3fb950?style=flat-square">
-  <a href=".github/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/badge/tests-16%20passing-3fb950?style=flat-square"></a>
+  <a href=".github/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/badge/tests-19%20passing-3fb950?style=flat-square"></a>
   <img alt="model" src="https://img.shields.io/badge/model-GPT%20ASTRA%206.3-58a6ff?style=flat-square">
   <img alt="hardware" src="https://img.shields.io/badge/hardware-Raspberry%20Pi%205-58a6ff?style=flat-square">
   <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-8b949e?style=flat-square"></a>
@@ -27,21 +27,22 @@
 ## Contents
 
 1. [The project](#1-the-project)
-2. [The grow space](#2-the-grow-space)
-3. [How the controller works](#3-how-the-controller-works)
-4. [What the model is allowed to do](#4-what-the-model-is-allowed-to-do)
-5. [Safety layer](#5-safety-layer)
-6. [Hardware](#6-hardware)
-7. [Quick start](#7-quick-start)
-8. [API, dashboard and stream overlay](#8-api-dashboard-and-stream-overlay)
-9. [Repository layout](#9-repository-layout)
-10. [Legal and electrical notice](#10-legal-and-electrical-notice)
+2. [GPT-6.3 Astra in this project](#2-gpt-63-astra-in-this-project)
+3. [The grow space](#3-the-grow-space)
+4. [How the controller works](#4-how-the-controller-works)
+5. [What the model is allowed to do](#5-what-the-model-is-allowed-to-do)
+6. [Safety layer](#6-safety-layer)
+7. [Hardware](#7-hardware)
+8. [Quick start](#8-quick-start)
+9. [API, dashboard and stream overlay](#9-api-dashboard-and-stream-overlay)
+10. [Repository layout](#10-repository-layout)
+11. [Legal and electrical notice](#11-legal-and-electrical-notice)
 
 ---
 
 ## 1. The project
 
-Nobody adjusts this tent by hand. A Raspberry Pi reads the sensors every five seconds. Every five minutes it sends the current state, a one-hour trend and a canopy photo to **GPT ASTRA 6.3**. The model answers only with tool calls: dim the light, raise the exhaust, dose 1.5 ml of pH-down.
+Nobody adjusts this tent by hand. A Raspberry Pi reads the sensors every five seconds. Every ten minutes it sends the current state, a one-hour trend, a canopy photo and a short microphone clip to OpenAI **GPT-6.3 Astra**. The model answers only with tool calls: dim the light, raise the exhaust, dose 1.5 ml of pH-down.
 
 Every call passes through a safety layer written in plain Python before any relay moves. If a request is unsafe, the layer refuses it and returns the reason to the model as the tool result. The model then picks a different action in the same cycle.
 
@@ -52,13 +53,100 @@ The whole run is broadcast live. The stream overlay shows the sensor readings an
 | **System** | Recirculating deep water culture (RDWC), 3 sites + control bucket, ≈ 60 L |
 | **Current run** | Donutz Triploid, vegetative stage, week 1, 18/6 photoperiod |
 | **Sensor loop** | 5 s: read, check reflexes, enforce photoperiod |
-| **Decision loop** | 300 s: GPT ASTRA 6.3 with tool calling and vision |
+| **Decision loop** | 600 s: GPT-6.3 Astra with tool calling, image and audio input |
+| **Daily review** | 24 h time-lapse read by GPT-6.3 Astra through the `video_read` tool |
 | **Fallback** | deterministic autopilot whenever the model is unreachable |
 | **Human input** | none in normal operation; operator API for overrides |
 
 ---
 
-## 2. The grow space
+## 2. GPT-6.3 Astra in this project
+
+The controller runs on **OpenAI GPT-6.3 Astra** (`gpt-6.3-astra`), released on 11 December 2026. The tent needs one model that can look at the plants, listen to the pumps, watch a whole day of footage, and still produce exact, schema-valid commands hundreds of times a day. GPT-6.3 Astra is currently the only model that covers all four.
+
+### Why this model
+
+| requirement of the tent | what GPT-6.3 Astra offers |
+|---|---|
+| Watch a 24 h time-lapse, not just single frames | `video_read` tool in the Responses API. OpenAI states that only GPT-6.3 Astra supports video understanding at the moment |
+| Hear the air pump and circulation pump | audio is a native input modality, alongside text and images |
+| See the canopy every cycle | image input |
+| Never send malformed commands to relays | function calling with structured outputs (`strict` schemas) |
+| Cheap routine checks, deep thinking only when needed | five reasoning effort levels: `low` … `max` |
+| Keep a whole grow journal in view when needed | 1,050,000-token context window |
+| Run 144 times a day without a large bill | prompt caching: the fixed prompt prefix is billed at $0.40 instead of $8 per 1M tokens |
+
+**Published comparison.** The figures below were published by OpenAI at launch. They were not measured by this project.
+
+| benchmark | GPT-6.3 Astra | Claude Opus 5.5 | Claude Fable 5.2 | Gemini 4 Neon |
+|---|---|---|---|---|
+| Terminal-Bench 4.1 (multi-step agent work with tools) | **67.3 %** | 65.8 % | 65.8 % | 61.2 % |
+| Vals Index v2.3 | **71.7 %** | 68.6 % | 70.4 % | 69.8 % |
+| Artificial Analysis Intelligence Index | 64.0 | 59.1 | **64.8** | 61.5 |
+| Average cost per task | **$4.40** | $14.30 | $49.98 | $5.82 |
+
+For this project, the most important rows are agentic tool use (Terminal-Bench) and cost per task. The controller calls the model every ten minutes, around the clock, so both reliability and price add up.
+
+### Who is responsible for what
+
+<p align="center"><img src="assets/svg/responsibility.svg" width="100%" alt="Responsibility split between GPT-6.3 Astra and deterministic code"></p>
+
+The model **interprets and decides**: which reading matters, whether the leaves agree with the numbers, which lever to pull and how far. The code **owns everything that must never fail**: limits, reflexes, the light schedule, the drivers. If the model is unavailable, the tent keeps running on the autopilot.
+
+### Each capability and its job in the tent
+
+| capability | used for | where in the code |
+|---|---|---|
+| Function calling, `strict` schemas | the 10 tools; arguments always match the schema | [`brain/tools.py`](src/astraweed/brain/tools.py) |
+| Image input | canopy photo every cycle: droop, clawing, yellowing, pests | [`brain/agent.py`](src/astraweed/brain/agent.py) |
+| Audio input | 5 s clip from the control bucket: air pump hum, water flow, rattling | [`brain/agent.py`](src/astraweed/brain/agent.py), [`hal/pi.py`](src/astraweed/hal/pi.py) |
+| `video_read` (Responses API) | daily review of the 24 h time-lapse | [`brain/daily_review.py`](src/astraweed/brain/daily_review.py) |
+| `reasoning_effort` | `low` routinely, `high` after an alarm or a refused action | [`controller.py`](src/astraweed/controller.py) |
+| Prompt caching | system prompt + tool schemas are the same every cycle | [`brain/cost.py`](src/astraweed/brain/cost.py) |
+| Usage reporting | every cycle's tokens and cost go to the journal and `/api/usage` | [`storage.py`](src/astraweed/storage.py) |
+
+### The daily review
+
+Once a day, right after lights-off, the controller stitches the day's canopy photos into a time-lapse. GPT-6.3 Astra then watches it through `video_read`, deciding which part of the clip to inspect itself.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Controller
+    participant F as OpenAI Files API
+    participant A as GPT-6.3 Astra (Responses API)
+    participant J as Journal
+
+    C->>C: 144 snapshots → timelapse-YYYYMMDD.mp4
+    C->>F: upload (purpose = user_data)
+    F-->>C: file_id
+    C->>A: video_read tool + input_video_reference(file_id) + day journal, effort high
+    A->>A: inspects the clip: posture by hour, colour, stretch, anomalies
+    A-->>C: findings + 1–3 recommendations
+    C->>J: stored as a decision, cost recorded
+    C->>C: added to context of the next routine cycles
+```
+
+The review **cannot move any hardware**. It has no actuator tools. Its recommendations only become context for the next routine cycles, where every action still passes the safety layer.
+
+### What it costs
+
+Run `astra cost` to get an estimate for your own config. Defaults (one cycle every 10 min, photo + audio, daily review on):
+
+| item | tokens | price |
+|---|---|---|
+| routine cycle | ~1,800 cached prefix + ~1,700 fresh input, ~800 output | ≈ $0.047 |
+| cycles per day | 144 | ≈ $6.70 |
+| daily review | ~45,000 input, ~6,000 output | ≈ $0.60 |
+| **per day / per month** | | **≈ $7.30 / ≈ $220** |
+
+These are estimates based on list prices: $8 input, $0.40 cached input and $40 output per 1M tokens. The real spend is measured from every API response and shown at `GET /api/usage`. A 5-minute interval roughly doubles the cost; a 15-minute interval cuts it by a third.
+
+<sub>Sources: [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.3-astra) · [OpenAI video understanding guide](https://developers.openai.com/api/docs/guides/tools-video-understanding) · [launch coverage with benchmark table](https://beinsure.com/news/openai-launches-gpt-6-3-astra-with-native-audio-video-and-persistent-ai/)</sub>
+
+---
+
+## 3. The grow space
 
 ### Tent 2 · RDWC
 
@@ -119,7 +207,7 @@ The veg profile targets a VPD of 0.8–1.2 kPa, so this air is too dry for young
 
 ---
 
-## 3. How the controller works
+## 4. How the controller works
 
 <p align="center"><img src="assets/svg/loop.svg" width="100%" alt="Control loop"></p>
 
@@ -129,7 +217,7 @@ The controller runs at two speeds on purpose:
 |---|---|---|---|
 | Reflexes | 5 s | no | **no.** Fixed reactions to heat, high humidity, pump dry-run and air-pump loss |
 | Photoperiod | 5 s | no | **no.** Day and night follow the clock |
-| Decision cycle | 300 s | yes | yes, through 10 tools, every call checked |
+| Decision cycle | 600 s | yes | yes, through 10 tools, every call checked |
 | Autopilot | on model error | no | replaces the model for that cycle |
 
 If the API is down, the tent keeps running: the reflexes never stop, and the autopilot holds the target bands until the model is back.
@@ -142,7 +230,7 @@ sequenceDiagram
     autonumber
     participant S as Sensors
     participant C as Controller
-    participant A as GPT ASTRA 6.3
+    participant A as GPT-6.3 Astra
     participant G as Safety layer
     participant H as Relays / pumps
     participant J as Journal
@@ -165,7 +253,7 @@ sequenceDiagram
 
 ---
 
-## 4. What the model is allowed to do
+## 5. What the model is allowed to do
 
 The model has no shell and no direct access to the GPIO pins. Its only way to affect the tent is these ten tools ([`brain/tools.py`](src/astraweed/brain/tools.py)):
 
@@ -191,7 +279,7 @@ The system prompt is short and lives in [`brain/prompt.py`](src/astraweed/brain/
 
 ---
 
-## 5. Safety layer
+## 6. Safety layer
 
 There are two kinds of numbers in the config, and they mean different things:
 
@@ -227,7 +315,7 @@ Full rule list and threat model: [`docs/SAFETY.md`](docs/SAFETY.md).
 
 ---
 
-## 6. Hardware
+## 7. Hardware
 
 <p align="center"><img src="assets/svg/rdwc.svg" width="100%" alt="RDWC water and data flow"></p>
 
@@ -249,7 +337,7 @@ Pin map, probe calibration and bring-up order: [`docs/HARDWARE.md`](docs/HARDWAR
 
 ---
 
-## 7. Quick start
+## 8. Quick start
 
 You can try everything without hardware or an API key. The simulator and the autopilot run the full loop:
 
@@ -271,8 +359,9 @@ h07  T  24.6°C  RH 51.5%  VPD 1.23  pH 6.07  EC 1.31  H2O  90.4%  │ autopilot
 With the model:
 
 ```bash
-cp .env.example .env           # ASTRA_API_KEY, ASTRA_BASE_URL, ASTRA_OPERATOR_TOKEN
+cp .env.example .env           # OPENAI_API_KEY, ASTRA_OPERATOR_TOKEN
 astra check                    # shows the resolved config and which brain will run
+astra cost                     # expected GPT-6.3 Astra spend for this config
 astra run
 ```
 
@@ -287,7 +376,7 @@ sudo systemctl enable --now astraweed
 
 ---
 
-## 8. API, dashboard and stream overlay
+## 9. API, dashboard and stream overlay
 
 <p align="center"><img src="assets/dashboard.png" width="100%" alt="AstraWeed dashboard"></p>
 <p align="center"><sub>Dashboard at <code>:8420</code>, simulator backend</sub></p>
@@ -299,7 +388,9 @@ sudo systemctl enable --now astraweed
 | `GET /api/status` | tent, brain, targets, latest telemetry, alarms |
 | `GET /api/telemetry` · `/api/actions` · `/api/decisions` | history from the SQLite journal |
 | `WS /ws` | live `telemetry`, `action` and `decision` events |
+| `GET /api/usage` | GPT-6.3 Astra tokens and spend (last 24 h / 30 days) + budget estimate |
 | `POST /api/think` 🔒 | run a decision cycle now |
+| `POST /api/review` 🔒 | run the daily time-lapse review now |
 | `POST /api/pause` · `/api/resume` 🔒 | pause the model (reflexes keep running) |
 | `POST /api/action` 🔒 | manual tool call as operator, still checked by the safety layer |
 
@@ -307,12 +398,14 @@ sudo systemctl enable --now astraweed
 
 ---
 
-## 9. Repository layout
+## 10. Repository layout
 
 ```text
 src/astraweed/
 ├── brain/
-│   ├── agent.py        GPT ASTRA 6.3 tool-calling loop + autopilot fallback
+│   ├── agent.py        GPT-6.3 Astra tool-calling loop + autopilot fallback
+│   ├── daily_review.py 24 h time-lapse → Files API → Responses API video_read
+│   ├── cost.py         token accounting and budget estimate
 │   ├── prompt.py       system prompt and per-cycle state
 │   └── tools.py        the 10 tools
 ├── hal/
@@ -324,17 +417,17 @@ src/astraweed/
 ├── controller.py       main loop
 ├── storage.py          SQLite journal
 ├── api.py              FastAPI + WebSocket
-├── cli.py              astra run | demo | check | status
+├── cli.py              astra run | demo | check | cost | status
 └── web/                dashboard.html, overlay.html
 config/                 astraweed.yaml (limits), grow_profiles.yaml (targets)
-tests/                  safety rules, simulator, mocked model, API auth
+tests/                  safety rules, simulator, mocked GPT-6.3 Astra (tools, effort, audio, video_read), API auth
 docs/                   ARCHITECTURE, HARDWARE, SAFETY, PROMPTING
 deploy/                 systemd unit
 ```
 
 ---
 
-## 10. Legal and electrical notice
+## 11. Legal and electrical notice
 
 The software itself does not care what it grows: change the profile and it will run lettuce, basil or tomatoes. Growing cannabis is legal in some jurisdictions and illegal in others. You are responsible for complying with the laws where you live.
 

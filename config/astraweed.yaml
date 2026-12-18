@@ -11,14 +11,22 @@ tent:
   db_path: data/astraweed.db
   snapshot_dir: data/snapshots
 
-astra:
-  model: gpt-astra-6.3
-  base_url: https://api.astra.local/v1   # any OpenAI-compatible endpoint
-  api_key_env: ASTRA_API_KEY             # no key → deterministic autopilot
-  temperature: 0.2
-  think_every_s: 300                     # one reasoning cycle every 5 minutes
+astra:                                   # OpenAI GPT-6.3 Astra
+  model: gpt-6.3-astra
+  base_url: https://api.openai.com/v1
+  api_key_env: OPENAI_API_KEY            # no key → deterministic autopilot
+  think_every_s: 600                     # one routine cycle every 10 minutes (see README: cost)
   max_tool_calls: 8
-  vision: true                           # attach a canopy photo every cycle
+  effort_routine: low                    # reasoning effort for normal cycles
+  effort_escalated: high                 # used when alarms are active or the last cycle was refused
+  vision: true                           # canopy photo every cycle
+  audio: true                            # 5 s microphone clip every cycle
+  daily_review: true                     # 24 h time-lapse through the video_read tool
+  daily_review_hour: 0
+  daily_review_effort: high
+  price_input: 8.0                       # USD / 1M tokens
+  price_cached_input: 0.40
+  price_output: 40.0
 
 hardware:
   backend: sim        # sim | pi

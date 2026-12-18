@@ -47,5 +47,9 @@ class Hardware(ABC):
         """JPEG bytes of the canopy, or None when no camera is present."""
         return None
 
+    def record_audio(self, seconds: float = 5) -> bytes | None:
+        """WAV bytes from a microphone in the tent, or None when there is no microphone."""
+        return None
+
     def close(self) -> None:  # noqa: B027  # pragma: no cover - optional
         pass

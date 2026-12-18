@@ -52,16 +52,26 @@ class Limits(BaseModel):
 
 
 class AstraSettings(BaseModel):
-    """How to reach the GPT ASTRA 6.3 model (any OpenAI-compatible endpoint)."""
+    """How AstraWeed uses OpenAI GPT-6.3 Astra (`gpt-6.3-astra`)."""
 
-    model: str = "gpt-astra-6.3"
-    base_url: str = "https://api.astra.local/v1"
-    api_key_env: str = "ASTRA_API_KEY"
-    temperature: float = 0.2
-    think_every_s: int = 300
-    timeout_s: float = 45
+    model: str = "gpt-6.3-astra"
+    base_url: str = "https://api.openai.com/v1"
+    api_key_env: str = "OPENAI_API_KEY"
+    think_every_s: int = 600
+    timeout_s: float = 90
     max_tool_calls: int = 8
-    vision: bool = True
+    # reasoning effort: cheap and fast for routine cycles, deeper when something is wrong
+    effort_routine: str = "low"
+    effort_escalated: str = "high"
+    vision: bool = True          # canopy photo every cycle
+    audio: bool = True           # 5 s microphone clip: pumps, air stone, fans
+    daily_review: bool = True    # 24 h time-lapse read with the video_read tool
+    daily_review_hour: int = 0   # local hour (default: right after lights-off in veg)
+    daily_review_effort: str = "high"
+    # USD per 1M tokens, standard short-context rates for gpt-6.3-astra
+    price_input: float = 8.0
+    price_cached_input: float = 0.40
+    price_output: float = 40.0
 
     @property
     def api_key(self) -> str | None:
@@ -117,8 +127,8 @@ def load_config(path: str | os.PathLike | None = None) -> Config:
             data["stages"] = yaml.safe_load(profiles.read_text()) or {}
     if os.environ.get("ASTRAWEED_BACKEND"):
         data.setdefault("hardware", {})["backend"] = os.environ["ASTRAWEED_BACKEND"]
-    if os.environ.get("ASTRA_BASE_URL"):
-        data.setdefault("astra", {})["base_url"] = os.environ["ASTRA_BASE_URL"]
+    if os.environ.get("OPENAI_BASE_URL"):
+        data.setdefault("astra", {})["base_url"] = os.environ["OPENAI_BASE_URL"]
     if os.environ.get("ASTRA_MODEL"):
         data.setdefault("astra", {})["model"] = os.environ["ASTRA_MODEL"]
     return Config.model_validate(data)

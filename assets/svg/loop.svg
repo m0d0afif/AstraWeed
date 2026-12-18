@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
   <rect width="960" height="380" rx="18" fill="#0d1117"/>
-  <text x="32" y="40" fill="#8b949e" font-size="12" letter-spacing="3">THE LOOP · one heartbeat every 5 s · one thought every 300 s</text>
+  <text x="32" y="40" fill="#8b949e" font-size="12" letter-spacing="3">THE LOOP · one heartbeat every 5 s · one decision every 600 s</text>
 
   <path id="track" d="M150,130 H810 A75,75 0 0 1 810,280 H150 A75,75 0 0 1 150,130 Z" fill="none" stroke="#8b949e" stroke-width="2" stroke-opacity=".35" stroke-dasharray="6 8">
     <animate attributeName="stroke-dashoffset" from="0" to="-140" dur="4s" repeatCount="indefinite"/>
@@ -20,7 +20,7 @@
     <g transform="translate(415,130)"><rect x="-70" y="-24" width="140" height="48" rx="10" fill="#161b22" stroke="#58a6ff"/><text y="-3" fill="#e6edf3" font-weight="700">02 REFLEX</text><text y="14" fill="#8b949e" font-size="10.5">heat · RH · dry-run · DO</text></g>
     <g transform="translate(615,130)">
       <rect x="-80" y="-28" width="160" height="56" rx="12" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
-      <text y="-5" fill="#3fb950" font-weight="700">03 THINK</text><text y="13" fill="#e6edf3" font-size="10.5">GPT ASTRA 6.3 · tools</text></g>
+      <text y="-5" fill="#3fb950" font-weight="700">03 THINK</text><text y="13" fill="#e6edf3" font-size="10.5">GPT-6.3 Astra · tools</text></g>
     <g transform="translate(810,205)"><rect x="-62" y="-24" width="124" height="48" rx="10" fill="#161b22" stroke="#d29922"/><text y="-3" fill="#d29922" font-weight="700">04 GATE</text><text y="14" fill="#8b949e" font-size="10.5">safety envelope</text></g>
     <g transform="translate(640,280)"><rect x="-70" y="-24" width="140" height="48" rx="10" fill="#161b22" stroke="#58a6ff"/><text y="-3" fill="#e6edf3" font-weight="700">05 ACT</text><text y="14" fill="#8b949e" font-size="10.5">relays · PWM · pumps</text></g>
     <g transform="translate(415,280)"><rect x="-70" y="-24" width="140" height="48" rx="10" fill="#161b22" stroke="#58a6ff"/><text y="-3" fill="#e6edf3" font-weight="700">06 JOURNAL</text><text y="14" fill="#8b949e" font-size="10.5">SQLite ledger</text></g>

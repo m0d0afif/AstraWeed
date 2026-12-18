@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -59,6 +60,20 @@ def create_app(ctl: Controller, run_loop: bool = True) -> FastAPI:
             "alarms": ctl.alarms,
             "last_decision": {"ts": d.ts, "model": d.model, "summary": d.summary} if d else None,
         }
+
+    @app.get("/api/usage")
+    def usage():
+        """GPT-6.3 Astra token use and spend, measured from API responses, plus the budget estimate."""
+        from .brain.cost import estimate
+
+        now = time.time()
+        return {"model": ctl.cfg.astra.model, "last_24h": ctl.journal.usage_since(now - 86_400),
+                "last_30d": ctl.journal.usage_since(now - 30 * 86_400), "estimate": estimate(ctl.cfg.astra)}
+
+    @app.post("/api/review", dependencies=[Depends(operator)])
+    async def review_now():
+        rv = await ctl.daily_review(force=True)
+        return {"review": rv.text if rv else None}
 
     @app.get("/api/telemetry")
     def telemetry(n: int = 720):

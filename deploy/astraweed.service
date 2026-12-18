@@ -1,5 +1,5 @@
 [Unit]
-Description=AstraWeed grow controller (GPT ASTRA 6.3)
+Description=AstraWeed grow controller (GPT-6.3 Astra)
 After=network-online.target
 Wants=network-online.target
 

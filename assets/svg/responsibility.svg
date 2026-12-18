@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b949e"/></marker>
+    <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3fb950"/></marker>
+    <marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d29922"/></marker>
+  </defs>
+  <rect width="960" height="560" rx="14" fill="#0d1117"/>
+
+  <!-- headers -->
+  <g font-size="12" font-weight="600" letter-spacing="1.5" fill="#8b949e">
+    <text x="30" y="40">WHAT THE MODEL RECEIVES</text>
+    <text x="345" y="40">WHAT GPT-6.3 ASTRA DECIDES</text>
+    <text x="665" y="40">WHAT CODE OWNS · NO MODEL</text>
+  </g>
+
+  <!-- inputs -->
+  <g font-size="13">
+    <g transform="translate(30,60)"><rect width="260" height="58" rx="8" fill="#161b22" stroke="#30363d"/><text x="14" y="24" fill="#e6edf3" font-weight="600">Telemetry + 1 h trend</text><text x="14" y="44" fill="#8b949e" font-size="11.5">JSON · every cycle · text</text></g>
+    <g transform="translate(30,128)"><rect width="260" height="58" rx="8" fill="#161b22" stroke="#30363d"/><text x="14" y="24" fill="#e6edf3" font-weight="600">Canopy photo</text><text x="14" y="44" fill="#8b949e" font-size="11.5">JPEG · every cycle · image input</text></g>
+    <g transform="translate(30,196)"><rect width="260" height="58" rx="8" fill="#161b22" stroke="#30363d"/><text x="14" y="24" fill="#e6edf3" font-weight="600">5 s microphone clip</text><text x="14" y="44" fill="#8b949e" font-size="11.5">WAV · every cycle · audio input</text></g>
+    <g transform="translate(30,264)"><rect width="260" height="58" rx="8" fill="#161b22" stroke="#30363d"/><text x="14" y="24" fill="#e6edf3" font-weight="600">24 h time-lapse</text><text x="14" y="44" fill="#8b949e" font-size="11.5">MP4 · once a day · video_read tool</text></g>
+    <g transform="translate(30,332)"><rect width="260" height="58" rx="8" fill="#161b22" stroke="#30363d"/><text x="14" y="24" fill="#e6edf3" font-weight="600">Own notes + safety verdicts</text><text x="14" y="44" fill="#8b949e" font-size="11.5">last 3 notes · refusals as tool results</text></g>
+  </g>
+  <g stroke="#8b949e" stroke-width="1.4" fill="none">
+    <path d="M290,89 C315,89 315,200 340,200" marker-end="url(#ar)"/>
+    <path d="M290,157 C315,157 315,205 340,205"/>
+    <path d="M290,225 L340,225"/>
+    <path d="M290,293 C315,293 315,240 340,240"/>
+    <path d="M290,361 C315,361 315,245 340,245"/>
+  </g>
+
+  <!-- model -->
+  <g transform="translate(340,60)">
+    <rect width="290" height="330" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="1.6"/>
+    <text x="20" y="34" fill="#3fb950" font-size="17" font-weight="700">GPT-6.3 Astra</text>
+    <text x="20" y="54" fill="#8b949e" font-size="11.5">gpt-6.3-astra · Chat Completions + Responses</text>
+    <g font-size="13" fill="#e6edf3">
+      <text x="20" y="92">1  Reads the situation</text><text x="38" y="110" fill="#8b949e" font-size="11.5">which value is off, and is it a trend or noise</text>
+      <text x="20" y="140">2  Cross-checks the senses</text><text x="38" y="158" fill="#8b949e" font-size="11.5">numbers vs leaves vs pump sound</text>
+      <text x="20" y="188">3  Picks the lever</text><text x="38" y="206" fill="#8b949e" font-size="11.5">airflow before chemistry</text>
+      <text x="20" y="236">4  Sizes the step</text><text x="38" y="254" fill="#8b949e" font-size="11.5">pH ≤ 0.2 per cycle, A = B</text>
+      <text x="20" y="284">5  Writes the journal note</text><text x="38" y="302" fill="#8b949e" font-size="11.5">shown on the stream overlay</text>
+    </g>
+  </g>
+
+  <!-- code -->
+  <g font-size="13">
+    <g transform="translate(665,60)"><rect width="265" height="48" rx="8" fill="#161b22" stroke="#d29922"/><text x="14" y="21" fill="#e6edf3" font-weight="600">Safety layer</text><text x="14" y="38" fill="#8b949e" font-size="11.5">checks every tool call, explains refusals</text></g>
+    <g transform="translate(665,116)"><rect width="265" height="48" rx="8" fill="#161b22" stroke="#30363d"/><text x="14" y="21" fill="#e6edf3" font-weight="600">Hard limits + hourly budgets</text><text x="14" y="38" fill="#8b949e" font-size="11.5">pH, EC, temp, RH · ml and L per hour</text></g>
+    <g transform="translate(665,172)"><rect width="265" height="48" rx="8" fill="#161b22" stroke="#30363d"/><text x="14" y="21" fill="#e6edf3" font-weight="600">Reflexes, every 5 s</text><text x="14" y="38" fill="#8b949e" font-size="11.5">heat, RH, dry-run, air pump</text></g>
+    <g transform="translate(665,228)"><rect width="265" height="48" rx="8" fill="#161b22" stroke="#30363d"/><text x="14" y="21" fill="#e6edf3" font-weight="600">Photoperiod clock</text><text x="14" y="38" fill="#8b949e" font-size="11.5">18/6 veg · 12/12 flower</text></g>
+    <g transform="translate(665,284)"><rect width="265" height="48" rx="8" fill="#161b22" stroke="#30363d"/><text x="14" y="21" fill="#e6edf3" font-weight="600">Sensor + relay drivers</text><text x="14" y="38" fill="#8b949e" font-size="11.5">I²C, 1-Wire, ADC, GPIO, PWM</text></g>
+    <g transform="translate(665,340)"><rect width="265" height="48" rx="8" fill="#161b22" stroke="#30363d"/><text x="14" y="21" fill="#e6edf3" font-weight="600">Autopilot fallback</text><text x="14" y="38" fill="#8b949e" font-size="11.5">runs when the API is unreachable</text></g>
+  </g>
+  <path d="M630,78 L662,78" stroke="#3fb950" stroke-width="1.6" fill="none" marker-end="url(#arg)"/>
+  <text x="633" y="70" fill="#3fb950" font-size="10.5">tools</text>
+  <path d="M662,98 L633,98" stroke="#d29922" stroke-width="1.6" fill="none" marker-end="url(#ara)"/>
+  <text x="630" y="114" fill="#d29922" font-size="10.5">verdict</text>
+
+  <!-- effort strip -->
+  <g transform="translate(30,420)">
+    <rect width="900" height="112" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="20" y="30" fill="#8b949e" font-size="12" font-weight="600" letter-spacing="1.5">REASONING EFFORT PER SITUATION</text>
+    <g font-size="12.5">
+      <rect x="20" y="46" width="200" height="46" rx="6" fill="#0d1117" stroke="#30363d"/><text x="34" y="66" fill="#e6edf3" font-weight="600">Routine cycle</text><text x="34" y="83" fill="#8b949e" font-size="11.5">effort low · every 10 min</text>
+      <rect x="240" y="46" width="200" height="46" rx="6" fill="#0d1117" stroke="#d29922"/><text x="254" y="66" fill="#e6edf3" font-weight="600">Alarm or refusal</text><text x="254" y="83" fill="#8b949e" font-size="11.5">effort high · next cycle</text>
+      <rect x="460" y="46" width="200" height="46" rx="6" fill="#0d1117" stroke="#58a6ff"/><text x="474" y="66" fill="#e6edf3" font-weight="600">Daily review</text><text x="474" y="83" fill="#8b949e" font-size="11.5">effort high · video_read</text>
+      <rect x="680" y="46" width="200" height="46" rx="6" fill="#0d1117" stroke="#30363d" stroke-dasharray="4 4"/><text x="694" y="66" fill="#e6edf3" font-weight="600">API down</text><text x="694" y="83" fill="#8b949e" font-size="11.5">no model · autopilot</text>
+    </g>
+  </g>
+</svg>

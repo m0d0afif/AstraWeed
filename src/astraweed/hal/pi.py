@@ -146,6 +146,16 @@ class PiHardware(Hardware):
         ok, buf = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 85])
         return buf.tobytes() if ok else None
 
+    def record_audio(self, seconds: float = 5) -> bytes | None:
+        import subprocess
+
+        try:
+            out = subprocess.run(["arecord", "-q", "-d", str(int(seconds)), "-f", "S16_LE", "-r", "16000",
+                                  "-c", "1", "-t", "wav", "-"], capture_output=True, timeout=seconds + 5)
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+        return out.stdout if out.returncode == 0 and out.stdout else None
+
     def close(self) -> None:
         for r in self.relays.values():
             r.off()

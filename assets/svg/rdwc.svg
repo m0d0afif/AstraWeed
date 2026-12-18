@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ee6c5" stop-opacity=".55"/><stop offset="1" stop-color="#0b3b34" stop-opacity=".9"/></linearGradient>
+    <g id="bubble"><circle r="2.2" fill="#d8fff6" opacity=".7"/></g>
+  <g id="site">
+      <rect x="0" y="0" width="120" height="150" rx="10" fill="#0d1a15" stroke="#2ee6c5"/>
+      <rect x="6" y="40" width="108" height="104" rx="6" fill="url(#water)"/>
+      <ellipse cx="60" cy="0" rx="34" ry="8" fill="#5a3a22"/>
+      <path d="M60,0 V-34 M60,-24 l-16,-12 M60,-24 l16,-12 M60,-30 l-9,-14 M60,-30 l9,-14" stroke="#b6ff3b" stroke-width="2.5" fill="none" stroke-linecap="round">
+        <animateTransform attributeName="transform" type="rotate" values="-3 60 0;3 60 0;-3 60 0" dur="6s" repeatCount="indefinite"/></path>
+      <use href="#bubble" x="30" y="140"><animate attributeName="y" values="140;50" dur="2.8s" repeatCount="indefinite"/></use>
+      <use href="#bubble" x="88" y="140"><animate attributeName="y" values="140;50" dur="2.2s" begin="1s" repeatCount="indefinite"/></use>
+    </g>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="#07100d"/>
+  <text x="32" y="40" fill="#6f8f80" font-size="12" letter-spacing="3">THE PLUMBING · RDWC · 3 sites + control bucket · 60 L</text>
+
+  <!-- pipes: supply (bottom) and return (top) -->
+  <g fill="none" stroke-width="7" stroke-linecap="round">
+    <path d="M250,370 H840" stroke="#1b2d25"/>
+    <path d="M250,370 H840" stroke="#2ee6c5" stroke-width="3" stroke-dasharray="10 14"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="1.2s" repeatCount="indefinite"/></path>
+    <path d="M820,168 H250 V200" stroke="#1b2d25"/><path d="M780,168 V222 M600,168 V222 M420,168 V222" stroke="#1b2d25" stroke-width="4"/>
+    <path d="M820,168 H250" stroke="#b6ff3b" stroke-width="3" stroke-dasharray="10 14" opacity=".8"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="1.6s" repeatCount="indefinite"/></path>
+  </g>
+  <text x="560" y="395" fill="#2ee6c5" font-size="10.5" text-anchor="middle">supply · circulation pump →</text>
+  <text x="560" y="158" fill="#b6ff3b" font-size="10.5" text-anchor="middle">← gravity return</text>
+
+  <!-- control bucket -->
+  <g transform="translate(110,190)">
+    <rect x="0" y="0" width="150" height="200" rx="10" fill="#0d1a15" stroke="#ffb23b" stroke-width="1.5"/>
+    <rect x="6" y="60" width="138" height="134" rx="6" fill="url(#water)"><animate attributeName="y" values="60;64;60" dur="5s" repeatCount="indefinite"/></rect>
+    <text x="75" y="-10" fill="#ffb23b" font-size="12" text-anchor="middle" font-weight="700">CONTROL BUCKET</text>
+    <g font-size="10" fill="#d8f5e6">
+      <line x1="30" y1="10" x2="30" y2="150" stroke="#d8f5e6" stroke-width="2"/><text x="30" y="166" text-anchor="middle">pH</text>
+      <line x1="60" y1="10" x2="60" y2="150" stroke="#d8f5e6" stroke-width="2"/><text x="60" y="166" text-anchor="middle">EC</text>
+      <line x1="90" y1="10" x2="90" y2="140" stroke="#d8f5e6" stroke-width="2"/><text x="90" y="166" text-anchor="middle">T°</text>
+      <rect x="112" y="52" width="16" height="10" rx="2" fill="#ffb23b"><animate attributeName="y" values="52;56;52" dur="5s" repeatCount="indefinite"/></rect><text x="120" y="185" text-anchor="middle">level</text>
+    </g>
+    <g><use href="#bubble" x="40" y="190"><animate attributeName="y" values="190;70" dur="2.4s" repeatCount="indefinite"/></use>
+       <use href="#bubble" x="105" y="190"><animate attributeName="y" values="190;70" dur="3.1s" begin=".7s" repeatCount="indefinite"/></use></g>
+  </g>
+
+  <!-- dosing pumps -->
+  <g font-size="10.5" text-anchor="middle">
+    <g transform="translate(40,90)">
+      <rect x="0" y="0" width="56" height="34" rx="6" fill="#0d1a15" stroke="#2ee6c5"/><text x="28" y="21" fill="#d8f5e6">A</text>
+      <rect x="64" y="0" width="56" height="34" rx="6" fill="#0d1a15" stroke="#2ee6c5"/><text x="92" y="21" fill="#d8f5e6">B</text>
+      <rect x="128" y="0" width="56" height="34" rx="6" fill="#0d1a15" stroke="#ff5470"/><text x="156" y="21" fill="#ff8aa0">pH−</text>
+      <rect x="192" y="0" width="56" height="34" rx="6" fill="#0d1a15" stroke="#9b8cff"/><text x="220" y="21" fill="#c3b9ff">pH+</text>
+      <text x="124" y="-12" fill="#6f8f80" letter-spacing="2">PERISTALTIC DOSING · 1.1 ml/s</text>
+      <circle cx="156" cy="40" r="3" fill="#ff5470"><animate attributeName="cy" values="40;150" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" dur="1.8s" repeatCount="indefinite"/></circle>
+      <circle cx="28" cy="40" r="3" fill="#2ee6c5"><animate attributeName="cy" values="40;150" dur="2.6s" begin=".9s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" dur="2.6s" begin=".9s" repeatCount="indefinite"/></circle>
+    </g>
+  </g>
+
+  <!-- three sites -->
+  <use href="#site" x="360" y="230"/>
+  <use href="#site" x="540" y="230"/>
+  <use href="#site" x="720" y="230"/>
+  <g font-size="11" fill="#6f8f80" text-anchor="middle"><text x="420" y="410">SITE 1</text><text x="600" y="410">SITE 2</text><text x="780" y="410">SITE 3</text></g>
+
+  <!-- edge node -->
+  <g transform="translate(640,60)">
+    <rect x="0" y="0" width="260" height="70" rx="12" fill="#0f2219" stroke="#b6ff3b"/>
+    <text x="130" y="28" fill="#b6ff3b" font-size="13" text-anchor="middle" font-weight="700">ASTRA EDGE NODE</text>
+    <text x="130" y="48" fill="#d8f5e6" font-size="10.5" text-anchor="middle">Raspberry Pi 5 · relays · ADS1115 · camera</text>
+    <circle cx="16" cy="16" r="4" fill="#b6ff3b"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle>
+  </g>
+  <path d="M640,95 C450,95 330,120 260,200" fill="none" stroke="#b6ff3b" stroke-width="1.2" stroke-dasharray="2 6" opacity=".7"><animate attributeName="stroke-dashoffset" from="0" to="-32" dur="1s" repeatCount="indefinite"/></path>
+  <text x="430" y="118" fill="#6f8f80" font-size="10">I²C · 1-Wire · GPIO</text>
+</svg>

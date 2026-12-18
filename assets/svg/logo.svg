@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs><filter id="g"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g fill="none" stroke="#b6ff3b" stroke-width="2.4" stroke-linecap="round">
+    <path d="M64 120V66"/>
+    <path d="M64 66 L64 10 M64 66 L38 18 M64 66 L90 18 M64 66 L14 44 M64 66 L114 44 M64 66 L22 78 M64 66 L106 78" stroke-opacity=".85"/>
+  </g>
+  <g fill="#2ee6c5">
+    <circle cx="64" cy="10" r="3.2"/><circle cx="38" cy="18" r="3"/><circle cx="90" cy="18" r="3"/>
+    <circle cx="14" cy="44" r="2.6"/><circle cx="114" cy="44" r="2.6"/><circle cx="22" cy="78" r="2.3"/><circle cx="106" cy="78" r="2.3"/>
+  </g>
+  <path d="M64 54 L67 63 L76 66 L67 69 L64 78 L61 69 L52 66 L61 63 Z" fill="#eaffd0" filter="url(#g)">
+    <animate attributeName="opacity" values="1;.55;1" dur="2.6s" repeatCount="indefinite"/>
+  </path>
+</svg>

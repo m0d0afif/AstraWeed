@@ -1,0 +1,12 @@
+services:
+  astraweed:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports: ["8420:8420"]
+    volumes:
+      - ./config:/app/config:ro
+      - ./data:/app/data
+    # On a Pi with backend: pi, uncomment to reach GPIO / I2C / camera:
+    # privileged: true
+    # devices: ["/dev/gpiomem", "/dev/i2c-1", "/dev/video0"]

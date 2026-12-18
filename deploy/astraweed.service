@@ -1,0 +1,16 @@
+[Unit]
+Description=AstraWeed grow controller (GPT ASTRA 6.3)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/AstraWeed
+EnvironmentFile=/home/pi/AstraWeed/.env
+ExecStart=/home/pi/AstraWeed/.venv/bin/astra run
+Restart=always
+RestartSec=5
+# relays fail safe on crash: the Pi drops GPIO, active-low boards release
+
+[Install]
+WantedBy=multi-user.target

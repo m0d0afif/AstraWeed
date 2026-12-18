@@ -1,0 +1,14 @@
+name: Grow incident
+description: ASTRA or a reflex did something unexpected in a real tent
+labels: [incident]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "Include /api/actions output around the time" }
+    validations: { required: true }
+  - type: input
+    id: stage
+    attributes: { label: Stage / week }
+  - type: dropdown
+    id: backend
+    attributes: { label: Backend, options: [pi, sim] }

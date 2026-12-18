@@ -1,0 +1,46 @@
+# AstraWeed main config. Stage targets live in grow_profiles.yaml next to this file.
+
+tent:
+  name: Tent 2
+  system: RDWC · 3 sites + control bucket
+  strain: Donutz Triploid
+  stage: veg          # seedling | veg | flower | flush | dry
+  week: 1
+  lights_on_hour: 6   # local time the photoperiod starts
+  tick_s: 5           # sensor/reflex loop period
+  db_path: data/astraweed.db
+  snapshot_dir: data/snapshots
+
+astra:
+  model: gpt-astra-6.3
+  base_url: https://api.astra.local/v1   # any OpenAI-compatible endpoint
+  api_key_env: ASTRA_API_KEY             # no key → deterministic autopilot
+  temperature: 0.2
+  think_every_s: 300                     # one reasoning cycle every 5 minutes
+  max_tool_calls: 8
+  vision: true                           # attach a canopy photo every cycle
+
+hardware:
+  backend: sim        # sim | pi
+  reservoir_liters: 60
+  pump_ml_per_s: 1.1  # calibrate per docs/HARDWARE.md
+  topoff_l_per_min: 1.5
+  camera_index: 0
+  relay_pins: {light: 17, fan: 27, exhaust: 22, humidifier: 23, dehumidifier: 24,
+               air_pump: 25, circulation_pump: 5, dose_a: 6, dose_b: 16,
+               ph_down: 19, ph_up: 26, topoff: 21}
+  pwm_pins: {light: 12, fan: 18, exhaust: 13}
+
+limits:               # HARD limits - the safety envelope, not the model, enforces these
+  air_temp_c: {min: 15, max: 32}
+  humidity_pct: {min: 30, max: 80}
+  water_temp_c: {min: 15, max: 24}
+  ph: {min: 5.2, max: 6.8}
+  ec_ms: {min: 0.2, max: 2.6}
+  min_water_level_pct: 25
+  max_dose_ml_per_call: 10
+  max_dose_ml_per_hour: 30
+  max_ph_ml_per_hour: 8
+  max_topoff_l_per_hour: 6
+  min_seconds_between_light_toggles: 600
+  max_light_pct: 100

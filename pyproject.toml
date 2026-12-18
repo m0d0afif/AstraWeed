@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "astraweed"
+version = "0.6.3"
+description = "Autonomous grow-room controller driven by the GPT ASTRA 6.3 model: sensors, actuators, safety envelope and an LLM agent in one loop."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "AstraWeed contributors" }]
+keywords = ["hydroponics", "rdwc", "grow-automation", "llm-agent", "raspberry-pi", "iot"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Topic :: Home Automation",
+]
+dependencies = [
+  "pydantic>=2.6",
+  "pyyaml>=6.0",
+  "httpx>=0.27",
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.29",
+]
+
+[project.optional-dependencies]
+pi = ["adafruit-circuitpython-sht31d>=2.3", "gpiozero>=2.0", "w1thermsensor>=2.3", "adafruit-circuitpython-ads1x15>=2.2"]
+camera = ["opencv-python-headless>=4.9"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.4"]
+
+[project.scripts]
+astra = "astraweed.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/astraweed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]

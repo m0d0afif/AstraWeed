@@ -203,7 +203,7 @@ Pin map, calibration and wiring photos: [`docs/HARDWARE.md`](docs/HARDWARE.md).
 **No hardware, no API key.** The simulator and the autopilot are enough to see the whole thing move:
 
 ```bash
-git clone https://github.com/<you>/AstraWeed && cd AstraWeed
+git clone https://github.com/m0d0afif/AstraWeed && cd AstraWeed
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
